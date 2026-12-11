@@ -84,12 +84,12 @@ const ARTIST_PHOTO = 'assets/wrapped/artist.jpg';
 
 // Drop photos into assets/photos/ with these names. Missing ones show a placeholder.
 const PHOTOS = [
-  { src: 'assets/photos/1.jpg', cap: '' },
-  { src: 'assets/photos/2.jpg', cap: '' },
-  { src: 'assets/photos/3.jpg', cap: '' },
-  { src: 'assets/photos/4.jpg', cap: '' },
-  { src: 'assets/photos/5.jpg', cap: '' },
-  { src: 'assets/photos/6.jpg', cap: '' },
+  { src: 'assets/photos/1.jpg', cap: '', back: 'the hand-on-cheek smile. instant favourite 🫠' },
+  { src: 'assets/photos/2.jpg', cap: '', back: 'white collar, side eye, unbothered. NGA behaviour, certified' },
+  { src: 'assets/photos/7.jpg', cap: '', back: 'eyes closed, still serving. how 😭' },
+  { src: 'assets/photos/8.jpg', cap: '', back: 'saree era. the purple one. say less 💜' },
+  { src: 'assets/photos/9.jpg', cap: '', back: 'white saree, soft vibes, zero effort (lie)' },
+  { src: 'assets/photos/10.jpg', cap: '', back: 'the "hmm let me think" pose. classic NGA 🤭' },
 ];
 
 // ---------- Audio: one element per song (voice notes + Guzarish) ----------
