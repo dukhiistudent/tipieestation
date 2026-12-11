@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#f6e7c8">
+<title>Tipiee station · My 2026 Wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Archivo+Black&family=Caveat:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="wrapped.css">
+<style>
+  .station{padding-top:48px;padding-bottom:40px}
+  .station h1{font-family:var(--display);font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.05;color:var(--blue-ink);margin:4px 0 10px}
+  .station-foot{text-align:center;font-family:var(--hand);font-size:1.3rem;color:var(--amber-2);margin-top:34px}
+  .station-foot a{color:var(--blue-ink)}
+</style>
+</head>
+<body>
+<div id="gate" hidden></div>
+<main>
+<section class="sec station" id="wrapped">
+  <p class="eyebrow">Tipiee station 📻</p>
+  <h1>My 2026 Wrapped</h1>
+  <p class="lead">My most played this year. Not one of them is on Spotify 😔🐈‍⬛</p>
+  <button class="wrap-cover" id="wrapPlay" aria-label="Play my 2026 Wrapped">
+    <span class="wc-shape s1"></span><span class="wc-shape s2"></span><span class="wc-shape s3"></span>
+    <span class="wc-year">2026</span>
+    <span class="wc-title">Wrapped</span>
+    <span class="wc-play">▶ Play it</span>
+  </button>
+  <h3 class="tl-head">Top 5 songs</h3>
+  <div class="tracklist" id="tracklist"></div>
+  <p class="station-foot">made for NGA's 17th · from Soilesh-The baddie 🐈‍⬛<br><a href="https://dukhiistudent.github.io/tipieepaglu/">the whole birthday site →</a></p>
+</section>
+</main>
+
+<div class="story" id="storyView" hidden>
+  <div class="bars" id="bars"></div>
+  <button class="story-x" id="storyX" aria-label="Close">✕</button>
+  <div class="slides" id="slides"></div>
+</div>
+<div id="fx" aria-hidden="true"></div>
+
+<script src="station.js"></script>
+<script src="wrapped.js"></script>
+</body>
+</html>
