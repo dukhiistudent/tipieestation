@@ -476,3 +476,12 @@ html,body{overflow-x:clip}
   .pcards-hint{display:none}
 }
 @media (max-width:520px){ .game-box{margin:14px -14px 0;padding:8px 2px 4px;border-radius:16px} }
+/* postcards: endless slide with faded edges (overrides the swipe row above) */
+.pcards,.pcards[class]{display:block;overflow:hidden;padding:26px 0 30px;margin:0 -20px;scroll-snap-type:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.pc-track{display:flex;gap:20px;width:max-content;padding:0 10px;animation:pcloop 46s linear infinite}
+@keyframes pcloop{to{transform:translateX(calc(-50% - 10px))}}
+.pcards:hover .pc-track,.pcards.hold .pc-track,.pcards.touch .pc-track{animation-play-state:paused}
+.pc-track .pcard{width:min(62vw,240px)}
+@media (min-width:700px){ .pcards{margin:0 -60px} .pc-track .pcard{width:240px} .pcards-hint{display:block} }
+@media (prefers-reduced-motion:reduce){ .pc-track{animation-duration:140s} }
