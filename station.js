@@ -75,8 +75,8 @@ function duckBgm() {}   // no background song on this page
 const TRACKS = [
   { src: 'assets/voice/track1.m4a', title: '10:10 AM', sub: 'Dec 6, 2026', cover: 'assets/wrapped/red-sq.jpg', tint: '#f2b84b', plays: '∞ plays' },
   { src: 'assets/voice/track2.m4a', title: 'Poetry, Vol. 1', sub: 'Aug 4, 2025', cover: 'assets/wrapped/purple-sq.jpg', tint: '#8fb8dc', plays: '147 plays' },
-  { src: 'assets/voice/track3.m4a', title: 'Night Before Maths', sub: 'Feb 16, 2026', cover: 'assets/wrapped/white-sq.jpg', tint: '#9ac7a5', plays: '89 plays' },
-  { src: 'assets/voice/track4.m4a', title: 'Fit Check (Really Suits You)', sub: 'Feb 13, 2026', cover: 'assets/wrapped/fit-sq.jpg', tint: '#f7a8a0', plays: '64 plays' },
+  { src: 'assets/voice/track4.m4a', title: 'Fit Check', sub: 'Feb 13, 2026', cover: 'assets/wrapped/fit-sq.jpg', tint: '#f7a8a0', plays: '89 plays' },
+  { src: 'assets/voice/track3.m4a', title: 'Night Before Maths', sub: 'Feb 16, 2026', cover: 'assets/wrapped/white-sq.jpg', tint: '#9ac7a5', plays: '64 plays' },
   { src: 'assets/voice/track5.m4a', title: 'Aien??', sub: 'May 10, 2026', cover: 'assets/wrapped/hills-sq.jpg', tint: '#c9b8f0', plays: '41 plays' },
 ];
 const ARTIST = 'Tripti';
