@@ -475,3 +475,4 @@ html,body{overflow-x:clip}
   .pcard{width:calc((100% - 36px) / 3)}
   .pcards-hint{display:none}
 }
+@media (max-width:520px){ .game-box{margin:14px -14px 0;padding:8px 2px 4px;border-radius:16px} }
