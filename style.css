@@ -376,3 +376,55 @@ html,body{overflow-x:clip}
 #blowBtn small{font-weight:600;opacity:.7;margin-left:4px}
 .mic-meter{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#2d4f7314}
 .mic-meter b{display:block;height:100%;width:calc(var(--lvl,0) * 100%);background:linear-gradient(90deg,var(--blue-2),var(--amber));transition:width .08s}
+
+/* ===================== Letter: envelope + ink ===================== */
+.env-wrap{text-align:center;transition:opacity .5s,max-height .6s ease;max-height:520px}
+.env-wrap.gone{opacity:0;max-height:0;overflow:hidden;pointer-events:none}
+.env{position:relative;display:block;width:min(86vw,340px);aspect-ratio:1.55;margin:40px auto 0;perspective:900px;animation:envwiggle 4s ease-in-out infinite}
+@keyframes envwiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-3deg)}92%{transform:rotate(3deg)}95%{transform:rotate(-1.5deg)}}
+.env.open{animation:none}
+.env-back{position:absolute;inset:0;background:#e6cfa6;border-radius:10px;box-shadow:0 20px 40px #2d4f7333}
+.env-paper{position:absolute;left:7%;right:7%;top:6%;height:84%;z-index:1;border-radius:4px;background:var(--paper);
+  background-image:repeating-linear-gradient(transparent 0 19px,#bcd7ee88 19px 20px);text-align:left;padding:12px 14px;
+  font-family:var(--hand);font-size:1.1rem;line-height:20px;color:var(--blue-ink);transition:transform .9s .35s cubic-bezier(.3,1.2,.5,1)}
+.env-front{position:absolute;inset:0;z-index:2;border-radius:10px;background:linear-gradient(160deg,#f6e6c6,#efd8b0);
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.env-to{position:absolute;left:8%;bottom:26%;font-family:var(--hand);font-size:1.55rem;color:var(--blue-ink)}
+.env-from{position:absolute;left:8%;bottom:10%;font-family:var(--hand);font-size:1.05rem;color:#8a7350}
+.env-stamp{position:absolute;right:7%;bottom:12%;width:44px;height:52px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.3rem;color:#fff;
+  background:var(--blue-2);outline:3px dashed #fff;outline-offset:-6px;transform:rotate(6deg);box-shadow:0 3px 8px #0002}
+.env-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:3;background:linear-gradient(#ecd6ae,#e3c999);clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;transition:transform .6s ease,z-index 0s .3s;border-radius:10px 10px 0 0}
+.env.open .env-flap{transform:rotateX(180deg);z-index:0}
+.env.open .env-paper{transform:translateY(-62%)}
+.env-seal{position:absolute;left:50%;top:58%;z-index:4;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#e0675c,#a8352e 70%);box-shadow:0 4px 10px #0004,inset 0 0 0 4px #ffffff1f;color:#f7c9c0;transition:transform .4s,opacity .4s}
+.env-seal svg{width:34px;height:34px}
+.env:not(.open) .env-seal{animation:sealpulse 1.8s ease-in-out infinite}
+@keyframes sealpulse{50%{box-shadow:0 4px 10px #0004,0 0 0 10px #e0675c22}}
+.env.open .env-seal{transform:scale(1.8);opacity:0}
+.env-hint{font-family:var(--hand);font-size:1.3rem;color:var(--blue-2);margin-top:18px}
+.letter.sealed{display:none}
+.letter.unfold{animation:unfold .9s cubic-bezier(.2,1,.3,1) both;transform-origin:top}
+@keyframes unfold{0%{transform:perspective(900px) rotateX(-70deg) scaleY(.4);opacity:0}100%{transform:none;opacity:1}}
+/* words appear like they're being written */
+.letter p.ink-wait{-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 55%);mask-image:linear-gradient(90deg,#000 45%,transparent 55%);
+  -webkit-mask-size:240% 100%;mask-size:240% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}
+.letter p.ink{animation:ink 1.8s ease-out forwards}
+@keyframes ink{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.letter .hl{background:linear-gradient(transparent 55%,#f2b84b66 55%) no-repeat 0 0/0% 100%;color:inherit;transition:background-size 1.2s 1.2s ease}
+.letter p.ink .hl{background-size:100% 100%}
+.letter .shout{font-family:var(--display);font-weight:700;color:#c0452f;letter-spacing:.5px;position:relative;white-space:nowrap}
+.letter .shout::after{content:'';position:absolute;left:-2px;right:-2px;bottom:-3px;height:6px;border-bottom:2.5px solid #c0452f;border-radius:50%}
+.letter .wobble{display:inline-block;color:#c0452f;animation:wob .5s ease-in-out infinite alternate}
+@keyframes wob{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(-1px)}}
+.letter .doodle{float:left;width:52px;height:52px;margin:0 10px 0 -6px;transform:rotate(-10deg)}
+.letter .doodle.d2{float:right;margin:0 -6px 0 10px;transform:rotate(10deg)}
+.letter .doodle img{width:100%;height:100%;object-fit:contain}
+.sanskrit{cursor:pointer;text-shadow:0 0 0 #f2b84b00;animation:skglow 2.6s ease-in-out infinite}
+@keyframes skglow{50%{text-shadow:0 0 18px #f2b84b99}}
+.sanskrit.beat{animation:skbeat .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes skbeat{30%{transform:scale(1.12)}}
+.sig{display:inline-block;font-size:1.7rem;clip-path:inset(0 100% 0 0)}
+.sign.ink .sig{animation:sign 1.6s .3s ease-in-out forwards}
+@keyframes sign{to{clip-path:inset(0 0 0 0)}}
