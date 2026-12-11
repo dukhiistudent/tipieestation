@@ -470,3 +470,8 @@ html,body{overflow-x:clip}
 .peek.in img{animation:peekbob 2.4s 1s ease-in-out infinite}
 @keyframes peekbob{50%{transform:translateY(-5px) rotate(4deg)}}
 .peek.bye{transform:translateY(-30px) scale(.2) !important;opacity:0;transition:transform .5s,opacity .5s;pointer-events:none}
+@media (min-width:700px){
+  .pcards{padding:26px 22px 30px;scroll-snap-type:none;overflow:visible;justify-content:center;flex-wrap:wrap;row-gap:30px}
+  .pcard{width:calc((100% - 36px) / 3)}
+  .pcards-hint{display:none}
+}
