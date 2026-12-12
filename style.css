@@ -491,3 +491,18 @@ html,body{overflow-x:clip}
 .pcards:active{cursor:grabbing}
 .pc-track,.pcards .pc-track{animation:none !important}
 .pcards .pcard img{-webkit-user-drag:none;user-select:none}
+/* footer cat: make it obvious she can tap it */
+.cat-hint{font-family:var(--hand);font-size:1.45rem;color:var(--amber-2);margin:46px 0 0;transition:opacity .4s;animation:hintbob 1.6s ease-in-out infinite}
+.cat-hint svg{display:block;width:44px;height:36px;margin:2px auto 0;fill:none;stroke:var(--amber-2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cat-hint.gone{opacity:0;pointer-events:none}
+@keyframes hintbob{50%{transform:translateY(5px)}}
+.tiny-cat{position:relative;margin-top:6px;opacity:1;padding:10px;border-radius:50%;animation:catbob 2.4s ease-in-out infinite}
+.tiny-cat .cat{width:54px;height:54px;position:relative;z-index:1}
+.tiny-cat::before{content:'';position:absolute;inset:2px;border-radius:50%;background:#f2b84b33;animation:catring 1.8s ease-out infinite}
+.tiny-cat.tapped::before{animation-duration:3s}
+@keyframes catring{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes catbob{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translateY(-2px)}}
+.psst{max-width:340px;margin:12px auto 0;font-size:1.45rem;line-height:1.35;color:var(--blue-ink)}
+.psst.in{animation:psstin .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes psstin{from{opacity:0;transform:translateY(8px) scale(.95)}}
+.tap-more{font-family:var(--hand);font-size:1.1rem;color:var(--muted);margin-top:4px;opacity:.8}
