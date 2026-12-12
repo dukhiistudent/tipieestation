@@ -485,3 +485,9 @@ html,body{overflow-x:clip}
 .pc-track .pcard{width:min(62vw,240px)}
 @media (min-width:700px){ .pcards{margin:0 -60px} .pc-track .pcard{width:240px} .pcards-hint{display:block} }
 @media (prefers-reduced-motion:reduce){ .pc-track{animation-duration:140s} }
+/* postcards: the row scrolls itself (script) and can be swiped/dragged by hand */
+.pcards,.pcards[class]{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab}
+.pcards::-webkit-scrollbar{display:none}
+.pcards:active{cursor:grabbing}
+.pc-track,.pcards .pc-track{animation:none !important}
+.pcards .pcard img{-webkit-user-drag:none;user-select:none}
